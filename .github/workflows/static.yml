@@ -1,43 +1,128 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cat Mail</title>
 
-on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+    /* 🌌 COOL SPACE BACKGROUND */
+    background: radial-gradient(circle at top, #1b2735, #090a0f);
+    overflow: hidden;
+}
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+/* floating glow blobs */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #ff4fd8;
+    filter: blur(120px);
+    opacity: 0.3;
+    border-radius: 50%;
+    animation: float 6s infinite alternate;
+}
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+body::after {
+    background: #4fd1ff;
+    top: 60%;
+    left: 60%;
+}
 
-jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+body::before {
+    top: 10%;
+    left: 20%;
+}
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(40px); }
+}
+
+/* glass mail box */
+.box {
+    width: 360px;
+    padding: 25px;
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    text-align: center;
+
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    z-index: 1;
+}
+
+.cat {
+    font-size: 45px;
+    margin-bottom: 10px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(90deg, #ff4fd8, #4fd1ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.message {
+    display: none;
+    margin-top: 20px;
+    font-size: 24px;
+    color: #ffd27f;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="cat">🐱📩</div>
+    <h2>Rexy the cat </h2>
+    <p>From: rexy@meow.world</p>
+    <p>Subject: Secret Transmission</p>
+
+    <button onclick="openMail()">Open Mail</button>
+
+    <div class="message" id="msg">
+        Meow for me 😼
+    </div>
+</div>
+
+<script>
+function openMail() {
+    document.getElementById("msg").style.display = "block";
+}
+</script>
+
+</body>
+</html>
